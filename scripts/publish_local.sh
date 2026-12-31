@@ -20,7 +20,12 @@ from asciichart import plot
 from std.collections import List
 
 def main() raises:
-    var series = List[Float64](1.0, 2.0, 3.0, 2.5, 4.0)
+    var series = List[Float64]()
+    series.append(1.0)
+    series.append(2.0)
+    series.append(3.0)
+    series.append(2.5)
+    series.append(4.0)
     var chart = plot(series)
     print(chart)
     print("ok")
