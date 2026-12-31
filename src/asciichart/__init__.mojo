@@ -299,11 +299,13 @@ def format_float(value: Float64, width: Int, precision: Int) -> String:
 
     # Add negative sign if needed
     if is_negative:
-        result = "-" + result
+        var with_sign = "-" + result
+        result = with_sign^
 
     # Right-align in specified width
     while result.byte_length() < width:
-        result = " " + result
+        var padded = " " + result
+        result = padded^
 
     return result
 

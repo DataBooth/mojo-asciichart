@@ -331,3 +331,11 @@ This aligns with the Mojo language licensing and ensures maximum compatibility w
 - [Original asciichart (JS)](https://github.com/kroitor/asciichart)
 - [asciichartpy (Python)](https://pypi.org/project/asciichartpy/)
 - [Mojo Documentation](https://docs.modular.com/mojo/)
+
+
+## Install from Mojo Forge
+
+```bash
+pixi add mojo-asciichart
+# from asciichart import plot
+```
