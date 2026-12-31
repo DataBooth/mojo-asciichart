@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Overview
+Mojo **1.3.0** and first **Mojo Forge** release (aligned with sibling DataBooth Mojo libs).
+
+### Changed
+- Mojo pin `>=1.3.0,<1.4.0`; package version **0.10.0**.
+
+### Added
+- Forge packaging (import `asciichart`, source format), `publish-forge.yml`, `publish_local.sh`.
+
+
+
 ### Changed
 - Migrated workspace/runtime dependencies and recipe compiler pins to Mojo `1.0.0`.
 - Updated source/tests/examples from legacy `fn` syntax and older import paths to Mojo 1.0-compatible forms (`def`, `std.testing`, `std.math`, `std.python`).

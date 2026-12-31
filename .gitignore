@@ -45,3 +45,6 @@ docs/.doctrees/
 .env
 .env.local
 output/
+
+.tmp-forge-channel/
+.tmp-consumer/
