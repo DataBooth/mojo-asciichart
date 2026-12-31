@@ -1,5 +1,12 @@
 # mojo-asciichart Roadmap
 
+## Mojo Forge baseline (shipped 2026-12-31)
+- Package line **0.10.0** on Mojo Forge; Mojo **1.3.x**.
+- Primary install: `pixi add mojo-asciichart` (Forge channel last).
+- Chart feature backlog lives in the README **Roadmap**.
+
+---
+
 ## Package Distribution Improvements
 
 ### High Priority

@@ -4,7 +4,7 @@
 
 [![CodeQL](https://github.com/DataBooth/mojo-asciichart/workflows/CodeQL/badge.svg)](https://github.com/DataBooth/mojo-asciichart/actions/workflows/codeql.yml)
 
-> **Status:** ✅ **Production Ready** - Pixel-perfect Python compatibility achieved
+> **Status:** ✅ **Production ready** · **Forge package `0.10.0`** (Mojo 1.3) — pixel-perfect parity with `asciichartpy` where tested
 
 ## Overview
 
@@ -103,17 +103,27 @@ See **[CREDITS.md](CREDITS.md)** for detailed acknowledgements to the original `
 - ✅ Performance benchmarks (1.4-4.3x faster than Python)
 - ✅ Visual gallery with fun examples (Snoopy, snowflakes, Australia)
 
-### Future (v1.2.0+)
-- [ ] Multiple data series support (overlay charts)
-- [ ] Custom x-axis labels (currently implicit indices 0→9)
-- [ ] Legend rendering for multi-series
-- [ ] Custom symbol themes
-- [ ] Performance optimisations (target < 1ms for 100 points)
-- [ ] Bar charts and histograms
-
-See **[ROADMAP.md](ROADMAP.md)** for detailed feature plans.
+### Next features
+Tracked under **Roadmap** below (and [ROADMAP.md](ROADMAP.md)).
 
 ## Installation
+
+### Option 1: pixi / Mojo Forge (recommended)
+
+```toml
+channels = [
+  "https://conda.modular.com/max",
+  "conda-forge",
+  "https://forge.mojolang.org",  # last on purpose
+]
+```
+
+```bash
+pixi add mojo-asciichart
+# from asciichart import plot
+```
+
+Requires Mojo `>=1.3.0,<1.4.0`. Package: [mojo-asciichart on Forge](https://prefix.dev/channels/mojo-forge/packages/mojo-asciichart).
 
 ### Development Setup
 ```bash
@@ -133,10 +143,10 @@ pixi run example-simple
 
 ### Usage in Your Project
 
-**Current installation options:**
-- **Git submodule**: Add as a submodule and import from `src/asciichart`
-- **Direct copy**: Copy `src/asciichart/` into your project
-- **Future**: pixi package (via modular-community channel), compiled `.mojopkg`
+**Installation options:**
+- **pixi / Mojo Forge (recommended):** `pixi add mojo-asciichart` with Forge channel last — see Roadmap / package page
+- **Git submodule**: import from `src/asciichart`
+- **Direct copy**: copy `src/asciichart/` into your project
 
 ## Usage
 
@@ -248,7 +258,7 @@ mojo-asciichart/
 ## Development
 
 ### Prerequisites
-- Mojo 25.7+ (via pixi)
+- Mojo 1.3.x (via pixi; `>=1.3.0,<1.4.0`)
 - Python 3.10+ (for compatibility testing with asciichartpy)
 
 ### Running Tests
@@ -279,6 +289,31 @@ pixi run example-snoopy     # Classic Snoopy sleeping on doghouse
 pixi run example-snowflake  # Crystalline symmetry patterns
 ```
 
+## Roadmap
+
+**Shipped baseline — package line `0.10.0` (Mojo 1.3 + Mojo Forge):** install with `pixi add mojo-asciichart` from [`https://forge.mojolang.org`](https://forge.mojolang.org) (list the Forge channel **last**). Import as `asciichart`.
+- Public API: `plot`, `Config`, `ChartColors`.
+- Longer packaging notes: [ROADMAP.md](ROADMAP.md).
+
+### Near term (feature line after current chart API)
+- Multiple data series (overlay charts) and legend rendering.
+- Custom x-axis labels (today: implicit indices).
+- Keep **`asciichartpy`** as an optional interop/dev dependency for parity tests.
+
+### Later
+- Custom symbol themes; bar charts / histograms if there is demand.
+- Performance pass (target sub-millisecond for ~100 points on typical laptops).
+- Optional **mojo-benchsuite** job in CI for render microbenches.
+
+### Mojo collections
+- Prefer `List` + `append` patterns that stay correct under Mojo 1.3+ ownership rules (avoid string-prepend aliasing pitfalls).
+
+### Maintenance (shared family practice)
+- Keep Mojo `>=1.3.0,<1.4.0` and Pixi **≥ 0.87** for local/CI Forge builds (build-api v7).
+- Prefer `actions/checkout@v5` in GitHub workflows.
+- Release ritual: merge packaging to default branch → bind trusted publisher to `publish-forge.yml` → tag **only** from `origin/main` (tag must match `workspace.version`).
+- After each tag, smoke-test a **live** Forge install (not only `file://`).
+- Dual-publish to modular-community only if existing consumers still need it; Forge is the primary channel.
 ## Documentation
 
 - [RELEASE_NOTES.md](RELEASE_NOTES.md) - Comprehensive release notes for all versions
@@ -333,9 +368,4 @@ This aligns with the Mojo language licensing and ensures maximum compatibility w
 - [Mojo Documentation](https://docs.modular.com/mojo/)
 
 
-## Install from Mojo Forge
 
-```bash
-pixi add mojo-asciichart
-# from asciichart import plot
-```
